@@ -5,7 +5,7 @@ import {
   RepeatIcon,
   Upload04Icon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Icon } from './icon';
 
 import { cn } from './cn';
 
@@ -75,6 +75,7 @@ export function BlueskyPreview({ post, size, theme, className }: PreviewProps) {
         >
           <div className="flex shrink-0 flex-col items-center">
             <PreviewAvatar
+              className="size-10"
               name={author.name ?? handle ?? ''}
               src={author.avatarUrl}
             />
@@ -94,7 +95,7 @@ export function BlueskyPreview({ post, size, theme, className }: PreviewProps) {
                 {handle && <span className="opacity-60">@{handle}</span>}
                 <span className="opacity-60"> · now</span>
               </div>
-              <HugeiconsIcon
+              <Icon
                 icon={MoreHorizontalIcon}
                 className="size-5 shrink-0 opacity-60"
                 aria-hidden="true"
@@ -108,10 +109,10 @@ export function BlueskyPreview({ post, size, theme, className }: PreviewProps) {
               className="mt-4 flex max-w-sm items-center justify-between opacity-55"
               aria-hidden="true"
             >
-              <HugeiconsIcon icon={BubbleChatIcon} className="size-[18px]" />
-              <HugeiconsIcon icon={RepeatIcon} className="size-[18px]" />
-              <HugeiconsIcon icon={FavouriteIcon} className="size-[18px]" />
-              <HugeiconsIcon icon={Upload04Icon} className="size-[18px]" />
+              <Icon icon={BubbleChatIcon} className="size-[18px]" />
+              <Icon icon={RepeatIcon} className="size-[18px]" />
+              <Icon icon={FavouriteIcon} className="size-[18px]" />
+              <Icon icon={Upload04Icon} className="size-[18px]" />
             </div>
           </div>
         </article>

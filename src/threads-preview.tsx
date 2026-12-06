@@ -5,7 +5,7 @@ import {
   RepeatIcon,
   SentIcon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Icon } from './icon';
 
 import { cn } from './cn';
 
@@ -104,7 +104,7 @@ export function ThreadsPreview({ post, size, theme, className }: PreviewProps) {
               <header className="flex items-center gap-1.5 text-[15px] leading-5">
                 <span className="truncate font-semibold">{username}</span>
                 <span style={{ color: palette.textSecondary }}>now</span>
-                <HugeiconsIcon
+                <Icon
                   icon={MoreHorizontalIcon}
                   className="ml-auto size-5 shrink-0"
                   style={{ color: palette.textSecondary }}
@@ -131,11 +131,7 @@ export function ThreadsPreview({ post, size, theme, className }: PreviewProps) {
                     key={key}
                     className="flex size-9 items-center justify-center"
                   >
-                    <HugeiconsIcon
-                      icon={icon}
-                      className="size-5"
-                      strokeWidth={1.8}
-                    />
+                    <Icon icon={icon} className="size-5" strokeWidth={1.8} />
                   </span>
                 ))}
               </div>

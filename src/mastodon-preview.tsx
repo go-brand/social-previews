@@ -5,7 +5,7 @@ import {
   RepeatIcon,
   StarIcon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Icon } from './icon';
 
 import { cn } from './cn';
 
@@ -80,7 +80,8 @@ export function MastodonPreview({
         >
           <div className="flex shrink-0 flex-col items-center">
             <PreviewAvatar
-              className="size-[46px] rounded-lg"
+              className="size-[46px]"
+              rounded="rounded-lg"
               name={author.name ?? handle ?? ''}
               src={author.avatarUrl}
             />
@@ -111,14 +112,11 @@ export function MastodonPreview({
               className="mt-4 flex max-w-sm items-center justify-between opacity-55"
               aria-hidden="true"
             >
-              <HugeiconsIcon icon={BubbleChatIcon} className="size-[18px]" />
-              <HugeiconsIcon icon={RepeatIcon} className="size-[18px]" />
-              <HugeiconsIcon icon={StarIcon} className="size-[18px]" />
-              <HugeiconsIcon icon={Bookmark02Icon} className="size-[18px]" />
-              <HugeiconsIcon
-                icon={MoreHorizontalIcon}
-                className="size-[18px]"
-              />
+              <Icon icon={BubbleChatIcon} className="size-[18px]" />
+              <Icon icon={RepeatIcon} className="size-[18px]" />
+              <Icon icon={StarIcon} className="size-[18px]" />
+              <Icon icon={Bookmark02Icon} className="size-[18px]" />
+              <Icon icon={MoreHorizontalIcon} className="size-[18px]" />
             </div>
           </div>
         </article>

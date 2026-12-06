@@ -11,7 +11,7 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
+import { Icon, type IconSvgElement } from './icon';
 
 import { cn } from './cn';
 
@@ -49,7 +49,7 @@ function Pill({
       )}
       style={{ backgroundColor: background }}
     >
-      <HugeiconsIcon icon={icon} className="size-5" />
+      <Icon icon={icon} className="size-5" />
       {label && <span>{label}</span>}
     </span>
   );
@@ -74,7 +74,7 @@ function Player({
       )}
       {(poster || video) && (
         <span className="absolute top-1/2 left-1/2 flex h-12 w-[68px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-2xl bg-[#ff0033] text-white">
-          <HugeiconsIcon
+          <Icon
             icon={PlayIcon}
             className="size-6"
             fill="currentColor"
@@ -105,7 +105,7 @@ function YouTubeWatchPage({ post, size, theme, className }: PreviewProps) {
       className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-xs font-medium"
       style={{ backgroundColor: palette.pill, color: palette.textSecondary }}
     >
-      <HugeiconsIcon icon={visibility.icon} className="size-3.5" />
+      <Icon icon={visibility.icon} className="size-3.5" />
       {visibility.label}
     </span>
   );
@@ -165,9 +165,9 @@ function YouTubeWatchPage({ post, size, theme, className }: PreviewProps) {
               className="flex h-9 shrink-0 items-center gap-3 rounded-full px-3"
               style={{ backgroundColor: palette.pill }}
             >
-              <HugeiconsIcon icon={ThumbsUpIcon} className="size-5" />
+              <Icon icon={ThumbsUpIcon} className="size-5" />
               <span className="h-5 w-px bg-current opacity-20" />
-              <HugeiconsIcon icon={ThumbsDownIcon} className="size-5" />
+              <Icon icon={ThumbsDownIcon} className="size-5" />
             </span>
             <Pill background={palette.pill} icon={Share08Icon} label="Share" />
             <Pill background={palette.pill} icon={ShuffleIcon} label="Remix" />
@@ -203,9 +203,9 @@ function YouTubeWatchPage({ post, size, theme, className }: PreviewProps) {
               className="flex h-9 items-center gap-3 rounded-full px-4"
               style={{ backgroundColor: palette.pill }}
             >
-              <HugeiconsIcon icon={ThumbsUpIcon} className="size-5" />
+              <Icon icon={ThumbsUpIcon} className="size-5" />
               <span className="h-5 w-px bg-current opacity-20" />
-              <HugeiconsIcon icon={ThumbsDownIcon} className="size-5" />
+              <Icon icon={ThumbsDownIcon} className="size-5" />
             </span>
             <Pill background={palette.pill} icon={Share08Icon} label="Share" />
             <Pill background={palette.pill} icon={MoreHorizontalIcon} />
@@ -266,7 +266,7 @@ export function YouTubePreview(props: PreviewProps) {
           </div>
           {title && <p className="line-clamp-2 leading-5">{title}</p>}
           <div className="flex items-center gap-1.5 text-xs">
-            <HugeiconsIcon icon={MusicNote01Icon} className="size-3.5" />
+            <Icon icon={MusicNote01Icon} className="size-3.5" />
             <span className="truncate">Original sound</span>
           </div>
         </div>

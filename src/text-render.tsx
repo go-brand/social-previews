@@ -1,29 +1,55 @@
-import { Fragment, useState, type ReactNode } from 'react';
+import type { Child } from '#jsx/jsx-runtime';
 
 import { cn } from './cn';
 
 import { codePointBudget, foldText } from './fold-text';
+import { foldToggle } from './fold-toggle';
 
 const TOKEN_SPLIT = /(https?:\/\/[^\s]+|[#@][\p{L}\p{N}_]+)/gu;
 const TOKEN_TEST = /^(https?:\/\/[^\s]+|[#@][\p{L}\p{N}_]+)$/u;
 
 const DEFAULT_LINK_COLOR = '#0a66c2';
+const DEFAULT_TYPOGRAPHY = 'text-sm leading-normal';
+const FONT_SIZE_CLASS = /(^|\s)text-(xs|sm|base|lg|\d?xl|\[)/;
+
+function Highlight({ color, text }: { color: string; text: string }) {
+  return <span style={{ color }}>{text}</span>;
+}
 
 function highlight(text: string, linkColor: string, linksOnly: boolean) {
-  const parts: ReactNode[] = text.split(TOKEN_SPLIT).map((part, index) => {
+  const parts: Child[] = text.split(TOKEN_SPLIT).map((part) => {
     if (!part) return null;
-    const key = `${index}:${part}`;
     const isTag = part.startsWith('#') || part.startsWith('@');
     if (TOKEN_TEST.test(part) && !(linksOnly && isTag)) {
-      return (
-        <span key={key} style={{ color: linkColor }}>
-          {part}
-        </span>
-      );
+      return Highlight({ color: linkColor, text: part });
     }
-    return <Fragment key={key}>{part}</Fragment>;
+    return part;
   });
   return parts;
+}
+
+function TextLine({
+  line,
+  lead,
+  trailing,
+  linkColor,
+  linksOnly,
+}: {
+  line: string;
+  lead: Child;
+  trailing: Child;
+  linkColor: string;
+  linksOnly: boolean;
+}) {
+  return (
+    <p className="break-words whitespace-pre-wrap">
+      {lead}
+      {line
+        ? highlight(line, linkColor, linksOnly)
+        : !(lead || trailing) && <br />}
+      {trailing}
+    </p>
+  );
 }
 
 export interface TextBudget {
@@ -46,8 +72,8 @@ export function TextRender({
   linkColor?: string;
   maxChars?: number;
   budget?: TextBudget;
-  lead?: ReactNode;
-  trailing?: ReactNode;
+  lead?: Child;
+  trailing?: Child;
   linksOnly?: boolean;
 }) {
   if (full.trim() === '' && !lead) return null;
@@ -58,22 +84,22 @@ export function TextRender({
   const lines = text.split('\n');
 
   return (
-    <div className={cn('text-sm leading-normal', className)}>
-      {lines.map((line, index) => {
-        const key = `${index}:${line}`;
-        const isFirst = index === 0;
-        const isLast = index === lines.length - 1;
-        const hasInline = (isFirst && lead) || (isLast && trailing);
-        return (
-          <p key={key} className="break-words whitespace-pre-wrap">
-            {isFirst && lead}
-            {line
-              ? highlight(line, linkColor, linksOnly)
-              : !hasInline && <br />}
-            {isLast && trailing}
-          </p>
-        );
-      })}
+    <div
+      className={
+        className && FONT_SIZE_CLASS.test(className)
+          ? className
+          : cn(DEFAULT_TYPOGRAPHY, className)
+      }
+    >
+      {lines.map((line, index) =>
+        TextLine({
+          line,
+          lead: index === 0 ? lead : undefined,
+          trailing: index === lines.length - 1 ? trailing : undefined,
+          linkColor,
+          linksOnly,
+        })
+      )}
     </div>
   );
 }
@@ -97,30 +123,40 @@ export function FoldedText({
   ellipsis?: string;
   className?: string;
   linkColor?: string;
-  lead?: ReactNode;
+  lead?: Child;
 }) {
-  const [expanded, setExpanded] = useState(false);
-  const folded = expanded ? null : foldText(text, { maxChars, maxLines });
+  const folded = foldText(text, { maxChars, maxLines });
+  if (folded == null) return <TextRender {...rest} text={text} />;
+  const toggle = foldToggle(moreLabel);
 
   return (
-    <TextRender
-      {...rest}
-      text={folded ?? text}
-      trailing={
-        folded != null && (
+    <>
+      {toggle.input}
+      <TextRender
+        {...rest}
+        className={cn('fold-short', rest.className)}
+        text={folded}
+        trailing={
           <>
             {ellipsis}
-            <button
-              className={cn('hover:underline', moreClassName)}
-              onClick={() => setExpanded(true)}
+            <label
+              className={cn(
+                'inline-block cursor-pointer hover:underline',
+                moreClassName
+              )}
+              htmlFor={toggle.id}
               style={{ color: moreColor }}
-              type="button"
             >
               {moreLabel}
-            </button>
+            </label>
           </>
-        )
-      }
-    />
+        }
+      />
+      <TextRender
+        {...rest}
+        className={cn('fold-full', rest.className)}
+        text={text}
+      />
+    </>
   );
 }

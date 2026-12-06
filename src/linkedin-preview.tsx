@@ -9,7 +9,7 @@ import {
   SentIcon,
   ThumbsUpIcon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
+import { Icon, type IconSvgElement } from './icon';
 
 import { TextRender } from './text-render';
 import { PreviewContainer } from './preview-container';
@@ -130,7 +130,7 @@ function ActionButton({
       className="flex flex-1 items-center justify-center gap-1.5 py-2.5 text-sm font-semibold"
       style={{ color }}
     >
-      <HugeiconsIcon icon={icon} className="size-5" />
+      <Icon icon={icon} className="size-5" />
       <span>{label}</span>
     </div>
   );
@@ -184,7 +184,7 @@ export function LinkedInPreview({
           >
             <span>Now</span>
             <span>·</span>
-            <HugeiconsIcon icon={Globe02Icon} className="size-3" />
+            <Icon icon={Globe02Icon} className="size-3" />
           </div>
         </div>
 
@@ -193,10 +193,10 @@ export function LinkedInPreview({
             className="flex items-center gap-1 text-sm font-semibold"
             style={{ color: palette.link }}
           >
-            <HugeiconsIcon icon={PlusSignIcon} className="size-4" />
+            <Icon icon={PlusSignIcon} className="size-4" />
             <span>Follow</span>
           </div>
-          <HugeiconsIcon
+          <Icon
             icon={MoreHorizontalIcon}
             className="size-5"
             style={{ color: palette.textSecondary }}

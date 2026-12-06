@@ -1,9 +1,7 @@
 import { Image01Icon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
-import type { CSSProperties } from 'react';
+import { Icon } from './icon';
 
 import { cn } from './cn';
-import { Avatar } from './avatar';
 import type { PreviewMedia } from './preview-types';
 
 export function PreviewMediaElement({
@@ -54,29 +52,10 @@ export function MediaPlaceholder({
       )}
       style={{ backgroundColor: background, color }}
     >
-      <HugeiconsIcon icon={Image01Icon} className="size-8" strokeWidth={1.5} />
+      <Icon icon={Image01Icon} className="size-8" strokeWidth={1.5} />
       <span>Add media to see it here</span>
     </div>
   );
 }
 
-export function PreviewAvatar({
-  src,
-  name,
-  className,
-  style,
-}: {
-  src: string | null | undefined;
-  name: string;
-  className?: string;
-  style?: CSSProperties;
-}) {
-  return (
-    <Avatar
-      className={cn('size-10', className)}
-      name={name}
-      src={src}
-      style={style}
-    />
-  );
-}
+export { Avatar as PreviewAvatar } from './avatar';

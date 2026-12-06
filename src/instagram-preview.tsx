@@ -7,7 +7,7 @@ import {
   RepeatIcon,
   SentIcon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
+import { Icon, type IconSvgElement } from './icon';
 
 import { cn } from './cn';
 
@@ -33,7 +33,7 @@ function feedAspect(media: PreviewMedia | undefined) {
 }
 
 function Action({ icon }: { icon: IconSvgElement }) {
-  return <HugeiconsIcon icon={icon} className="size-6" strokeWidth={1.8} />;
+  return <Icon icon={icon} className="size-6" strokeWidth={1.8} />;
 }
 
 function InstagramFeedPost({ post, size, theme, className }: PreviewProps) {
@@ -63,7 +63,7 @@ function InstagramFeedPost({ post, size, theme, className }: PreviewProps) {
             <span style={{ color: palette.textSecondary }}>• now</span>
           )}
         </div>
-        <HugeiconsIcon icon={MoreHorizontalIcon} className="size-6" />
+        <Icon icon={MoreHorizontalIcon} className="size-6" />
       </header>
 
       <FeedMedia media={media} palette={palette} />
@@ -197,8 +197,8 @@ export function InstagramPreview(props: PreviewProps) {
         palette={viewerPalette}
         reactions={
           <>
-            <HugeiconsIcon icon={FavouriteIcon} className="size-7" />
-            <HugeiconsIcon icon={SentIcon} className="size-7" />
+            <Icon icon={FavouriteIcon} className="size-7" />
+            <Icon icon={SentIcon} className="size-7" />
           </>
         }
         replyPlaceholder="Send message"
@@ -233,7 +233,7 @@ export function InstagramPreview(props: PreviewProps) {
             />
           )}
           <div className="flex items-center gap-1.5 text-xs">
-            <HugeiconsIcon icon={MusicNote01Icon} className="size-3.5" />
+            <Icon icon={MusicNote01Icon} className="size-3.5" />
             <span className="truncate">{username} · Original audio</span>
           </div>
         </div>

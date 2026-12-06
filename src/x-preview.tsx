@@ -11,10 +11,10 @@ import {
   RepeatIcon,
   Upload04Icon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import { useState } from 'react';
+import { Icon, type IconSvgElement } from './icon';
 
 import { TextRender } from './text-render';
+import { foldToggle } from './fold-toggle';
 import { PreviewContainer } from './preview-container';
 import { X_PALETTE as PALETTE, type XPalette } from './preview-palettes';
 import { postEntries } from './preview-content';
@@ -144,7 +144,7 @@ function VerifiedBadge({ className }: { className?: string }) {
 function ActionIcon({ icon, color }: { icon: IconSvgElement; color: string }) {
   return (
     <div className="flex items-center" style={{ color }}>
-      <HugeiconsIcon icon={icon} className="size-[18px]" strokeWidth={2} />
+      <Icon icon={icon} className="size-[18px]" strokeWidth={2} />
     </div>
   );
 }
@@ -169,10 +169,8 @@ function XTweet({
   isLast: boolean;
 }) {
   const media = item.media;
-  const [expanded, setExpanded] = useState(false);
-
   const isLong = xWeightedLength(item.text) > X_WEIGHTED_LIMIT;
-  const collapsed = isLong && !expanded;
+  const toggle = isLong ? foldToggle('Show more') : undefined;
 
   return (
     <div
@@ -200,32 +198,48 @@ function XTweet({
           <span className="shrink-0" style={{ color: palette.textSecondary }}>
             now
           </span>
-          <HugeiconsIcon
+          <Icon
             icon={MoreHorizontalIcon}
             className="ml-auto size-[18px] shrink-0"
             style={{ color: palette.textSecondary }}
           />
         </div>
 
-        {item.text && (
-          <TextRender
-            budget={X_PREVIEW_BUDGET}
-            className="mt-0.5 text-[15px] leading-5"
-            linkColor={X_BLUE}
-            maxChars={collapsed ? X_WEIGHTED_LIMIT : undefined}
-            text={item.text}
-          />
-        )}
-
-        {collapsed && (
-          <button
-            className="mt-0.5 text-[15px] leading-5 hover:underline"
-            onClick={() => setExpanded(true)}
-            style={{ color: X_BLUE }}
-            type="button"
-          >
-            Show more
-          </button>
+        {toggle ? (
+          <>
+            {toggle.input}
+            <div className="fold-short">
+              <TextRender
+                budget={X_PREVIEW_BUDGET}
+                className="mt-0.5 text-[15px] leading-5"
+                linkColor={X_BLUE}
+                maxChars={X_WEIGHTED_LIMIT}
+                text={item.text}
+              />
+              <label
+                className="mt-0.5 inline-block cursor-pointer text-[15px] leading-5 hover:underline"
+                htmlFor={toggle.id}
+                style={{ color: X_BLUE }}
+              >
+                Show more
+              </label>
+            </div>
+            <div className="fold-full">
+              <TextRender
+                className="mt-0.5 text-[15px] leading-5"
+                linkColor={X_BLUE}
+                text={item.text}
+              />
+            </div>
+          </>
+        ) : (
+          item.text && (
+            <TextRender
+              className="mt-0.5 text-[15px] leading-5"
+              linkColor={X_BLUE}
+              text={item.text}
+            />
+          )
         )}
 
         {media.length > 0 && (
@@ -238,15 +252,14 @@ function XTweet({
           </div>
         )}
 
-        {isLong && expanded && (
-          <button
-            className="mt-3 block text-[15px] leading-5 hover:underline"
-            onClick={() => setExpanded(false)}
+        {toggle && (
+          <label
+            className="fold-less mt-3 block cursor-pointer text-[15px] leading-5 hover:underline"
+            htmlFor={toggle.id}
             style={{ color: X_BLUE }}
-            type="button"
           >
             Show less
-          </button>
+          </label>
         )}
 
         <div className="mt-3 flex items-center justify-between pr-1">

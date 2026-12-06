@@ -6,7 +6,7 @@ import {
   MoreHorizontalIcon,
   Share08Icon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Icon } from './icon';
 
 import { cn } from './cn';
 
@@ -89,10 +89,10 @@ function SaveButton() {
 function PinActions() {
   return (
     <div className="flex items-center gap-4">
-      <HugeiconsIcon icon={FavouriteIcon} className="size-6" />
-      <HugeiconsIcon icon={BubbleChatIcon} className="size-6" />
-      <HugeiconsIcon icon={Share08Icon} className="size-6" />
-      <HugeiconsIcon icon={MoreHorizontalIcon} className="size-6" />
+      <Icon icon={FavouriteIcon} className="size-6" />
+      <Icon icon={BubbleChatIcon} className="size-6" />
+      <Icon icon={Share08Icon} className="size-6" />
+      <Icon icon={MoreHorizontalIcon} className="size-6" />
     </div>
   );
 }
@@ -196,7 +196,7 @@ export function PinterestPreview({
         <div className="relative overflow-hidden rounded-b-[32px]">
           {image}
           <span className="absolute top-3 left-3 flex size-10 items-center justify-center rounded-full bg-white text-black">
-            <HugeiconsIcon icon={ArrowLeft01Icon} className="size-5" />
+            <Icon icon={ArrowLeft01Icon} className="size-5" />
           </span>
         </div>
         <div className="flex items-center justify-between px-4 py-3">
@@ -226,7 +226,7 @@ export function PinterestPreview({
             <div className="ml-auto flex items-center gap-2">
               <span className="flex items-center gap-1 text-base font-semibold">
                 <span className="max-w-24 truncate">{board}</span>
-                <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
+                <Icon icon={ArrowDown01Icon} className="size-4" />
               </span>
               {save}
             </div>

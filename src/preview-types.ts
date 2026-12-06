@@ -1,5 +1,3 @@
-import type { CSSProperties } from 'react';
-
 import type { PreviewPlatform } from './platforms';
 
 export type { PreviewPlatform } from './platforms';
@@ -70,13 +68,22 @@ export interface PreviewProps {
   className?: string;
 }
 
-export interface PostPreviewProps {
-  post: PreviewPost;
+export interface PreviewRenderOptions {
   size: PreviewSize;
   theme: PreviewTheme;
   framed?: boolean;
-  className?: string;
-  style?: CSSProperties;
+}
+
+export type NetworkPost = Omit<PreviewPost, 'platform'>;
+
+export type PreviewRender<P> = (
+  post: P,
+  options: PreviewRenderOptions
+) => string;
+
+export interface PreviewNetwork<P> {
+  render: PreviewRender<P>;
+  css: string;
 }
 
 export type PreviewSurface = (args: {
@@ -84,3 +91,8 @@ export type PreviewSurface = (args: {
   size: PreviewSize;
   theme: PreviewTheme;
 }) => string;
+
+export interface PreviewNetwork<P> {
+  render: PreviewRender<P>;
+  css: string;
+}

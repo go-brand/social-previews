@@ -1,6 +1,6 @@
 import { Cancel01Icon, MoreHorizontalIcon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
-import type { ReactNode } from 'react';
+import { Icon, type IconSvgElement } from './icon';
+import type { Child, Html } from '#jsx/jsx-runtime';
 
 import { cn } from './cn';
 
@@ -10,7 +10,7 @@ import type { PreviewMedia, PreviewSize } from './preview-types';
 
 export interface RailAction {
   key: string;
-  icon: IconSvgElement | ReactNode;
+  icon: IconSvgElement | Html;
   label?: string;
   filled?: boolean;
 }
@@ -35,7 +35,7 @@ function RailIcon({
 }) {
   if (!isIcon(action.icon)) return action.icon;
   return (
-    <HugeiconsIcon
+    <Icon
       className={className}
       icon={action.icon}
       strokeWidth={action.filled ? 0 : 2}
@@ -57,10 +57,10 @@ export function VerticalViewer({
   size: PreviewSize;
   palette: VerticalViewerPalette;
   media: PreviewMedia | undefined;
-  top?: ReactNode;
-  bottom?: ReactNode;
+  top?: Child;
+  bottom?: Child;
   rail: RailAction[];
-  railHead?: ReactNode;
+  railHead?: Child;
   className?: string;
 }) {
   const player = (
@@ -124,8 +124,8 @@ export function VerticalViewer({
       </div>
       <div
         className={cn(
-          'flex flex-col items-center justify-end gap-3 pb-2',
-          rail.length === 0 && !railHead && 'hidden'
+          'flex-col items-center justify-end gap-3 pb-2',
+          rail.length === 0 && !railHead ? 'hidden' : 'flex'
         )}
       >
         {railHead}
@@ -182,11 +182,11 @@ export function StoryViewer({
   size: PreviewSize;
   palette: VerticalViewerPalette;
   media: readonly PreviewMedia[];
-  avatar: ReactNode;
+  avatar: Child;
   name: string;
   time: string;
   replyPlaceholder: string;
-  reactions: ReactNode;
+  reactions: Child;
   className?: string;
 }) {
   return (
@@ -211,11 +211,8 @@ export function StoryViewer({
             {avatar}
             <span className="font-semibold">{name}</span>
             <span className="text-white/70">{time}</span>
-            <HugeiconsIcon
-              icon={MoreHorizontalIcon}
-              className="ml-auto size-6"
-            />
-            <HugeiconsIcon icon={Cancel01Icon} className="size-6" />
+            <Icon icon={MoreHorizontalIcon} className="ml-auto size-6" />
+            <Icon icon={Cancel01Icon} className="size-6" />
           </div>
         </>
       }

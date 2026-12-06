@@ -1,10 +1,10 @@
-import { createElement } from 'react';
-import { createRoot, type Root } from 'react-dom/client';
-
-import { PlatformPreview } from './post-preview';
-import { PreviewBody } from './preview-body';
-import type { PreviewPost, PreviewSize, PreviewTheme } from './preview-types';
-import { openPreviewRoot } from './shadow-surface';
+import { mountMarkup } from './mount';
+import { postPreview } from './post-preview';
+import type {
+  PreviewNetwork,
+  PreviewSize,
+  PreviewTheme,
+} from './preview-types';
 
 export const POST_PREVIEW_TAG = 'post-preview';
 
@@ -18,37 +18,30 @@ function themeOf(value: string | null) {
   return theme;
 }
 
-export function definePostPreviewElement(tagName = POST_PREVIEW_TAG) {
+export function definePreviewElement<P>(
+  tagName: string,
+  network: PreviewNetwork<P>
+) {
   if (typeof customElements === 'undefined' || customElements.get(tagName)) {
     return;
   }
 
-  class PostPreviewElement extends HTMLElement {
+  class PreviewElement extends HTMLElement {
     static observedAttributes = ['size', 'theme', 'unframed'];
 
-    #post: PreviewPost | undefined;
-    #root: Root | undefined;
+    #post: P | undefined;
 
     get post() {
       return this.#post;
     }
 
-    set post(post: PreviewPost | undefined) {
+    set post(post: P | undefined) {
       this.#post = post;
       this.#render();
     }
 
     connectedCallback() {
-      this.#root ??= createRoot(openPreviewRoot(this));
       this.#render();
-    }
-
-    disconnectedCallback() {
-      queueMicrotask(() => {
-        if (this.isConnected) return;
-        this.#root?.unmount();
-        this.#root = undefined;
-      });
     }
 
     attributeChangedCallback() {
@@ -56,22 +49,21 @@ export function definePostPreviewElement(tagName = POST_PREVIEW_TAG) {
     }
 
     #render() {
-      if (!this.#root) return;
-      if (!this.#post) {
-        this.#root.render(null);
-        return;
-      }
-      this.#root.render(
-        createElement(PreviewBody, {
-          Preview: PlatformPreview,
-          post: this.#post,
-          size: sizeOf(this.getAttribute('size')),
-          theme: themeOf(this.getAttribute('theme')),
-          framed: !this.hasAttribute('unframed'),
-        })
-      );
+      if (!this.isConnected) return;
+      const markup = this.#post
+        ? network.render(this.#post, {
+            size: sizeOf(this.getAttribute('size')),
+            theme: themeOf(this.getAttribute('theme')),
+            framed: !this.hasAttribute('unframed'),
+          })
+        : '';
+      mountMarkup(this, markup, network.css);
     }
   }
 
-  customElements.define(tagName, PostPreviewElement);
+  customElements.define(tagName, PreviewElement);
+}
+
+export function definePostPreviewElement(tagName = POST_PREVIEW_TAG) {
+  definePreviewElement(tagName, postPreview);
 }

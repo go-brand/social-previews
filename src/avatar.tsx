@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from 'react';
+import type { CSSProperties } from '#jsx/jsx-runtime';
 
 import { cn } from './cn';
 import { FALLBACK_AVATAR_URL } from './fallback-avatar';
@@ -7,28 +7,29 @@ export function Avatar({
   src,
   name,
   className,
+  rounded = 'rounded-full',
   style,
 }: {
   src: string | null | undefined;
   name: string;
-  className?: string;
+  className: string;
+  rounded?: string;
   style?: CSSProperties;
 }) {
-  const [failedSrc, setFailedSrc] = useState<string>();
-  const usable = src && src !== failedSrc ? src : undefined;
   return (
     <span
       className={cn(
-        'relative flex size-8 shrink-0 overflow-hidden rounded-full select-none',
+        'relative flex shrink-0 overflow-hidden select-none',
+        rounded,
         className
       )}
       style={style}
     >
       <img
-        alt={usable ? name : ''}
+        alt={src ? name : ''}
         className="aspect-square size-full rounded-full object-cover"
-        src={usable ?? FALLBACK_AVATAR_URL}
-        onError={() => setFailedSrc(src ?? undefined)}
+        data-avatar
+        src={src || FALLBACK_AVATAR_URL}
       />
     </span>
   );

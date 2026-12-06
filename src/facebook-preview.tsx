@@ -7,7 +7,7 @@ import {
   Share08Icon,
   ThumbsUpIcon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon, type IconSvgElement } from '@hugeicons/react';
+import { Icon, type IconSvgElement } from './icon';
 
 import { cn } from './cn';
 
@@ -119,7 +119,7 @@ function Action({
       className="flex flex-1 items-center justify-center gap-2 py-1.5 text-[15px] font-semibold"
       style={{ color }}
     >
-      <HugeiconsIcon icon={icon} className="size-5" />
+      <Icon icon={icon} className="size-5" />
       <span>{label}</span>
     </div>
   );
@@ -141,7 +141,7 @@ function FacebookFeedPost({ post, size, theme, className }: PreviewProps) {
       style={{ backgroundColor: palette.surface, color: palette.text }}
     >
       <header className="flex items-start gap-2 px-4 pt-3">
-        <PreviewAvatar name={name} src={author.avatarUrl} />
+        <PreviewAvatar className="size-10" name={name} src={author.avatarUrl} />
         <div className="min-w-0 flex-1">
           <p className="truncate text-[15px] leading-5 font-semibold">{name}</p>
           <p
@@ -150,17 +150,15 @@ function FacebookFeedPost({ post, size, theme, className }: PreviewProps) {
           >
             <span>Just now</span>
             <span>·</span>
-            <HugeiconsIcon icon={Globe02Icon} className="size-3" />
+            <Icon icon={Globe02Icon} className="size-3" />
           </p>
         </div>
         <div
           className="flex items-center gap-3"
           style={{ color: palette.textSecondary }}
         >
-          <HugeiconsIcon icon={MoreHorizontalIcon} className="size-5" />
-          {size === 'lg' && (
-            <HugeiconsIcon icon={Cancel01Icon} className="size-5" />
-          )}
+          <Icon icon={MoreHorizontalIcon} className="size-5" />
+          {size === 'lg' && <Icon icon={Cancel01Icon} className="size-5" />}
         </div>
       </header>
 
@@ -321,7 +319,7 @@ export function FacebookPreview(props: PreviewProps) {
         media={media}
         name={name}
         palette={viewerPalette}
-        reactions={<HugeiconsIcon icon={ThumbsUpIcon} className="size-7" />}
+        reactions={<Icon icon={ThumbsUpIcon} className="size-7" />}
         replyPlaceholder="Send message…"
         size={size}
         time="Just now"
@@ -354,7 +352,7 @@ export function FacebookPreview(props: PreviewProps) {
             />
           )}
           <div className="flex items-center gap-1.5 text-xs">
-            <HugeiconsIcon icon={MusicNote01Icon} className="size-3.5" />
+            <Icon icon={MusicNote01Icon} className="size-3.5" />
             <span className="truncate">{name} · Original audio</span>
           </div>
         </div>

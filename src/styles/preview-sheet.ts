@@ -1,6 +1,5 @@
-import { PREVIEW_CSS } from './preview-css.generated';
-
-let sharedSheet: CSSStyleSheet | undefined;
+const sheets = new Map<string, CSSStyleSheet>();
+const ownSheets = new WeakSet<CSSStyleSheet>();
 
 function canAdoptSheets(shadow: ShadowRoot) {
   return (
@@ -8,18 +7,35 @@ function canAdoptSheets(shadow: ShadowRoot) {
   );
 }
 
-export function stylePreviewRoot(shadow: ShadowRoot) {
+function sheetFor(css: string) {
+  let sheet = sheets.get(css);
+  if (!sheet) {
+    sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+    sheets.set(css, sheet);
+    ownSheets.add(sheet);
+  }
+  return sheet;
+}
+
+export function stylePreviewRoot(shadow: ShadowRoot, css: string) {
+  const style = shadow.querySelector('style[data-social-previews]');
   if (canAdoptSheets(shadow)) {
-    sharedSheet ??= new CSSStyleSheet();
-    if (sharedSheet.cssRules.length === 0) sharedSheet.replaceSync(PREVIEW_CSS);
-    if (!shadow.adoptedStyleSheets.includes(sharedSheet)) {
-      shadow.adoptedStyleSheets = [...shadow.adoptedStyleSheets, sharedSheet];
-    }
+    style?.remove();
+    const sheet = sheetFor(css);
+    if (shadow.adoptedStyleSheets.includes(sheet)) return;
+    shadow.adoptedStyleSheets = [
+      ...shadow.adoptedStyleSheets.filter((adopted) => !ownSheets.has(adopted)),
+      sheet,
+    ];
     return;
   }
-  if (shadow.querySelector('style[data-social-previews]')) return;
-  const style = shadow.ownerDocument.createElement('style');
-  style.dataset.socialPreviews = '';
-  style.textContent = PREVIEW_CSS;
-  shadow.prepend(style);
+  if (style) {
+    if (style.textContent !== css) style.textContent = css;
+    return;
+  }
+  const fallback = shadow.ownerDocument.createElement('style');
+  fallback.dataset.socialPreviews = '';
+  fallback.textContent = css;
+  shadow.prepend(fallback);
 }

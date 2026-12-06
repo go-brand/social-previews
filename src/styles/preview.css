@@ -13,3 +13,37 @@
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
 }
+
+.unframed > * {
+  max-width: none;
+  flex-grow: 1;
+  border-width: 0;
+  border-radius: 0;
+}
+
+.fold-toggle {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.fold-toggle:checked + .fold-short,
+.fold-toggle:not(:checked) + .fold-short + .fold-full,
+.fold-toggle:not(:checked) ~ .fold-less {
+  display: none;
+}
+
+.fold-short label,
+.fold-less {
+  text-shadow: none;
+  text-indent: 0;
+  text-transform: none;
+  word-spacing: normal;
+}
+
+.fold-toggle:focus-visible + .fold-short label {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

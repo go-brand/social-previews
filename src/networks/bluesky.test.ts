@@ -1,11 +1,9 @@
-import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, test } from 'vitest';
 
-import { BlueskyPreview } from './bluesky-preview';
-import type { PreviewPost } from './preview-types';
+import { renderBlueskyPreview } from './bluesky';
+import type { NetworkPost } from '../preview-types';
 
-const post: PreviewPost = {
-  platform: 'bluesky',
+const post: NetworkPost = {
   format: 'post',
   author: { name: 'River', handle: 'river.example' },
   text: 'First post\nNew line',
@@ -35,16 +33,14 @@ const post: PreviewPost = {
 
 describe('Bluesky preview', () => {
   test('renders every thread item with author and native media accessibility descriptions', () => {
-    const html = renderToStaticMarkup(
-      <BlueskyPreview post={post} size="lg" theme="light" />
-    );
+    const html = renderBlueskyPreview(post, { size: 'lg', theme: 'light' });
     expect(html).toContain('River');
     expect(html).toContain('@river.example');
     expect(html).toContain('First post\nNew line');
     expect(html).toContain('Reply');
     expect(html).toContain('alt="A river at sunrise"');
     expect(html).toContain('aria-label="Flowing water"');
-    expect(html).toContain('controls=""');
+    expect(html).toMatch(/<video[^>]* controls[ >]/);
     expect(html).not.toContain('<strong');
   });
 });

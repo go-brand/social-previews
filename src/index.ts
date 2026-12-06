@@ -1,4 +1,4 @@
-export { PostPreview } from './post-preview';
+export { postPreview, renderPostPreview } from './post-preview';
 export {
   isPreviewPlatform,
   PREVIEW_PLATFORMS,
@@ -22,3 +22,6 @@ export {
   YOUTUBE_PALETTE,
 } from './preview-palettes';
 export type * from './preview-types';
+export { shadowHtml } from './shadow-html';
+export { mountPreview } from './mount';
+export { PREVIEW_CSS } from './styles/preview-css.generated';

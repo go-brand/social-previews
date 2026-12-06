@@ -7,7 +7,7 @@ import {
   Search01Icon,
   Share08Icon,
 } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Icon } from './icon';
 
 import { cn } from './cn';
 
@@ -37,7 +37,7 @@ export function TikTokPreview({ post, size, theme, className }: PreviewProps) {
         className="absolute -bottom-2 left-1/2 flex size-5 -translate-x-1/2 items-center justify-center rounded-full text-white"
         style={{ backgroundColor: TIKTOK_RED }}
       >
-        <HugeiconsIcon icon={PlusSignIcon} className="size-3" strokeWidth={3} />
+        <Icon icon={PlusSignIcon} className="size-3" strokeWidth={3} />
       </span>
     </div>
   );
@@ -83,7 +83,7 @@ export function TikTokPreview({ post, size, theme, className }: PreviewProps) {
             </div>
           ) : (
             <div className="flex items-center gap-1.5 text-sm">
-              <HugeiconsIcon icon={MusicNote01Icon} className="size-4" />
+              <Icon icon={MusicNote01Icon} className="size-4" />
               <span className="truncate">original sound - {username}</span>
             </div>
           )}
@@ -109,7 +109,7 @@ export function TikTokPreview({ post, size, theme, className }: PreviewProps) {
               For You
               <span className="absolute -bottom-1.5 left-1/2 h-[3px] w-7 -translate-x-1/2 rounded-full bg-white" />
             </span>
-            <HugeiconsIcon
+            <Icon
               icon={Search01Icon}
               className="absolute top-3 right-4 size-6"
             />

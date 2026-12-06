@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from 'react';
+import type { Child, CSSProperties } from '#jsx/jsx-runtime';
 
 import { cn } from './cn';
 
@@ -9,7 +9,7 @@ export function PreviewContainer({
 }: {
   className?: string;
   style?: CSSProperties;
-  children: ReactNode;
+  children: Child;
 }) {
   return (
     <div

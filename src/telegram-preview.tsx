@@ -1,5 +1,5 @@
 import { ViewIcon } from '@hugeicons/core-free-icons';
-import { HugeiconsIcon } from '@hugeicons/react';
+import { Icon } from './icon';
 
 import { cn } from './cn';
 
@@ -108,7 +108,7 @@ export function TelegramPreview({
               className="mt-0.5 flex items-center justify-end gap-1 text-xs"
               style={{ color: palette.textSecondary }}
             >
-              <HugeiconsIcon icon={ViewIcon} className="size-3.5" />
+              <Icon icon={ViewIcon} className="size-3.5" />
               <span>1</span>
               <span className="ml-1">{timeNow()}</span>
             </p>
