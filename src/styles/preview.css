@@ -1,0 +1,15 @@
+@import 'tailwindcss' source(none);
+
+@source '../';
+
+:host {
+  all: initial;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
