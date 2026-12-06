@@ -1,12 +1,9 @@
-import { mountMarkup } from './mount';
-import { postPreview } from './post-preview';
+import { mountMarkup } from '../mount';
 import type {
   PreviewNetwork,
   PreviewSize,
   PreviewTheme,
-} from './preview-types';
-
-export const POST_PREVIEW_TAG = 'post-preview';
+} from '../preview-types';
 
 function sizeOf(value: string | null) {
   const size: PreviewSize = value === 'sm' ? 'sm' : 'lg';
@@ -62,8 +59,4 @@ export function definePreviewElement<P>(
   }
 
   customElements.define(tagName, PreviewElement);
-}
-
-export function definePostPreviewElement(tagName = POST_PREVIEW_TAG) {
-  definePreviewElement(tagName, postPreview);
 }

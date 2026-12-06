@@ -3,17 +3,17 @@
 [![npm version](https://img.shields.io/npm/v/@gobrand/social-previews.svg)](https://www.npmjs.com/package/@gobrand/social-previews)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
-**Pixel-accurate social media post previews for 13 networks, in 7–14 KB per network.** Render how a post will look on X, Instagram, TikTok, YouTube, LinkedIn, Facebook, Threads, Bluesky, Pinterest, Mastodon, Google Business Profile, Telegram and Discord: in React, as a web component, or as plain HTML from any server.
+**Ultra-realistic social media post previews, 7–14 KB per network.** Show exactly how a post will look on X, Instagram, TikTok, YouTube, LinkedIn, Facebook, Threads, Bluesky, Pinterest, Mastodon, Google Business Profile, Telegram or Discord, in React, Vue, Svelte, Angular, plain HTML or straight from your server.
 
 Built by [Postfast](https://post.fast), which uses these previews in its post editor and its free [post mockup maker](https://post.fast/tools/post-mockup).
 
-- **Import one network, ship one network.** `@gobrand/social-previews/instagram` brings Instagram's markup and Instagram's stylesheet, nothing else. 7.4–14.1 KB gzipped per network, including its CSS and the DOM code that mounts it.
-- **No runtime dependencies.** No React, no CSS-in-JS, no class-merging library. The renderer turns a post into an HTML string; React is an optional adapter.
-- **Isolated with shadow DOM.** Each preview renders in its own shadow root, so your site's CSS can't break it and its CSS can't leak into your site. A network's stylesheet is parsed once and shared by every preview of that network on the page.
-- **Zero JavaScript to interact.** "Show more" captions and threads expand with CSS alone, and work in server-rendered HTML before any script loads.
-- **Server rendering built in.** `shadowHtml` returns [declarative shadow DOM](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template#shadowrootmode), so previews arrive fully styled in the first HTML response from Node, Bun, Deno or Cloudflare Workers.
-- **Fast updates.** Re-rendering patches the existing shadow DOM in place: images aren't reloaded, and an expanded caption stays expanded while the text changes.
-- **Realistic by default.** Each network's own fonts, colours, light and dark themes, phone and desktop widths, carousels, reels, stories, shorts, threads, first comments, link cards and media grids.
+- **One import per network.** `@gobrand/social-previews/react/instagram` ships Instagram's markup and Instagram's stylesheet and nothing else: 7.6–14.3 KB gzipped per network, all-in.
+- **Looks like the real thing.** Each network's own fonts, colours, light and dark themes, phone and desktop layouts, carousels, reels, stories, shorts, threads, first comments, link cards and media grids. "Show more" folds captions where the network does.
+- **No runtime dependencies.** No CSS-in-JS and no class-merging library. React is optional, and only the `/react` entries use it.
+- **Can't be broken by your CSS.** Every preview renders in a shadow root: page styles can't reach it and its styles can't leak out. A network's stylesheet is parsed once and shared by every preview of that network on the page.
+- **Zero JavaScript to interact.** Captions and threads expand with CSS alone, including in server-rendered HTML before any script loads.
+- **Server rendering built in.** `shadowHtml` returns [declarative shadow DOM](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/template#shadowrootmode): the preview arrives styled in the first HTML response from Node, Bun, Deno or Cloudflare Workers.
+- **Fast updates.** Re-rendering patches the shadow DOM in place, so images don't reload and an expanded caption stays expanded while the text changes.
 
 ## Install
 
@@ -21,174 +21,189 @@ Built by [Postfast](https://post.fast), which uses these previews in its post ed
 npm install @gobrand/social-previews
 ```
 
-## Quick start
+## Pick your import
 
-```ts
-import { mountPreview } from '@gobrand/social-previews';
-import { instagramPreview } from '@gobrand/social-previews/instagram';
+Every network has three entry points. Import the one for your framework; each ships only that network.
 
-mountPreview(
-  document.querySelector('#preview')!,
-  instagramPreview,
-  {
-    format: 'post',
-    author: { name: 'Juniper Yoga', handle: 'juniperyoga' },
-    text: 'Sunrise flow moves to 7am from Monday. #yoga',
-    media: [
-      { id: '1', kind: 'image', url: '/studio.jpg', width: 1080, height: 1350 },
-    ],
-  },
-  { size: 'sm', theme: 'light' }
-);
-```
+| You use                     | Import                                       | You get                                                      |
+| --------------------------- | -------------------------------------------- | ------------------------------------------------------------ |
+| React                       | `@gobrand/social-previews/react/<network>`   | `<InstagramPreview />`, `<XPreview />`, …                    |
+| Any framework or plain HTML | `@gobrand/social-previews/element/<network>` | `defineInstagramPreviewElement()` → `<instagram-preview>`    |
+| No framework, or a server   | `@gobrand/social-previews/<network>`         | `instagramPreview`, used with `mountPreview` or `shadowHtml` |
 
-Call `mountPreview` again with a changed post to update the preview in place.
+`<network>` is one of:
 
-Every network has its own entry point, and each exports one object with a `render` function and its `css`:
-
-| Network                 | Import                                     | Export                  |
-| ----------------------- | ------------------------------------------ | ----------------------- |
-| X (Twitter)             | `@gobrand/social-previews/x`               | `xPreview`              |
-| Instagram               | `@gobrand/social-previews/instagram`       | `instagramPreview`      |
-| TikTok                  | `@gobrand/social-previews/tiktok`          | `tikTokPreview`         |
-| YouTube                 | `@gobrand/social-previews/youtube`         | `youTubePreview`        |
-| LinkedIn                | `@gobrand/social-previews/linkedin`        | `linkedInPreview`       |
-| Facebook                | `@gobrand/social-previews/facebook`        | `facebookPreview`       |
-| Threads                 | `@gobrand/social-previews/threads`         | `threadsPreview`        |
-| Bluesky                 | `@gobrand/social-previews/bluesky`         | `blueskyPreview`        |
-| Pinterest               | `@gobrand/social-previews/pinterest`       | `pinterestPreview`      |
-| Mastodon                | `@gobrand/social-previews/mastodon`        | `mastodonPreview`       |
-| Google Business Profile | `@gobrand/social-previews/google-business` | `googleBusinessPreview` |
-| Telegram                | `@gobrand/social-previews/telegram`        | `telegramPreview`       |
-| Discord                 | `@gobrand/social-previews/discord`         | `discordPreview`        |
+| Network                 | `<network>`       | React component         | Custom element              |
+| ----------------------- | ----------------- | ----------------------- | --------------------------- |
+| X (Twitter)             | `x`               | `XPreview`              | `<x-preview>`               |
+| Instagram               | `instagram`       | `InstagramPreview`      | `<instagram-preview>`       |
+| TikTok                  | `tiktok`          | `TikTokPreview`         | `<tiktok-preview>`          |
+| YouTube                 | `youtube`         | `YouTubePreview`        | `<youtube-preview>`         |
+| LinkedIn                | `linkedin`        | `LinkedInPreview`       | `<linkedin-preview>`        |
+| Facebook                | `facebook`        | `FacebookPreview`       | `<facebook-preview>`        |
+| Threads                 | `threads`         | `ThreadsPreview`        | `<threads-preview>`         |
+| Bluesky                 | `bluesky`         | `BlueskyPreview`        | `<bluesky-preview>`         |
+| Pinterest               | `pinterest`       | `PinterestPreview`      | `<pinterest-preview>`       |
+| Mastodon                | `mastodon`        | `MastodonPreview`       | `<mastodon-preview>`        |
+| Google Business Profile | `google-business` | `GoogleBusinessPreview` | `<google-business-preview>` |
+| Telegram                | `telegram`        | `TelegramPreview`       | `<telegram-preview>`        |
+| Discord                 | `discord`         | `DiscordPreview`        | `<discord-preview>`         |
 
 ## React
 
 ```tsx
-import { NetworkPreview } from '@gobrand/social-previews/react';
-import { xPreview } from '@gobrand/social-previews/x';
+import { InstagramPreview } from '@gobrand/social-previews/react/instagram';
 
-export function TweetPreview({ text }: { text: string }) {
+export function CaptionPreview({ caption }: { caption: string }) {
   return (
-    <NetworkPreview
-      network={xPreview}
-      size="lg"
-      theme="dark"
+    <InstagramPreview
+      size="sm"
+      theme="light"
       post={{
         format: 'post',
-        author: { name: 'Juniper Yoga', handle: 'juniperyoga', verified: true },
-        text,
-        media: [],
+        author: { name: 'Juniper Yoga', handle: 'juniperyoga' },
+        text: caption,
+        media: [
+          {
+            id: '1',
+            kind: 'image',
+            url: '/studio.jpg',
+            width: 1080,
+            height: 1350,
+          },
+        ],
       }}
     />
   );
 }
 ```
 
-React 18.3 or newer. `className` and `style` apply to the host element.
+React 18.3 or newer. Props: `post`, `size` (`'sm'` phone, `'lg'` desktop), `theme` (`'light'`, `'dark'`), `framed` (border and rounded corners, default `true`), and `className` and `style` for the host element.
 
-## Web component (Vue, Svelte, Angular, plain HTML)
+## Web component: Vue, Svelte, Angular, plain HTML
 
 ```js
-import { definePreviewElement } from '@gobrand/social-previews/element';
-import { youTubePreview } from '@gobrand/social-previews/youtube';
+import { defineXPreviewElement } from '@gobrand/social-previews/element/x';
 
-definePreviewElement('youtube-preview', youTubePreview);
+defineXPreviewElement();
 
-const preview = document.createElement('youtube-preview');
+const preview = document.createElement('x-preview');
 preview.setAttribute('theme', 'dark');
 preview.post = {
-  format: 'short',
-  author: { name: 'Juniper Yoga', handle: 'juniperyoga' },
-  text: 'Three stretches for desk days',
-  media: [
-    {
-      id: '1',
-      kind: 'video',
-      url: '/stretches.mp4',
-      width: 1080,
-      height: 1920,
-    },
-  ],
+  format: 'post',
+  author: { name: 'Juniper Yoga', handle: 'juniperyoga', verified: true },
+  text: 'Sunrise flow moves to 7am from Monday.',
+  media: [],
 };
 document.body.appendChild(preview);
 ```
 
-Attributes: `theme` (`light` or `dark`), `size` (`sm` for phone width, `lg` for desktop width) and `unframed` (no border or rounded corners). Set the post through the `post` property.
+Attributes: `theme` (`light` or `dark`), `size` (`sm` or `lg`) and `unframed`. Set the post through the `post` property. Pass a tag name to register it under another name: `defineXPreviewElement('tweet-card')`.
+
+## No framework
+
+```ts
+import { mountPreview } from '@gobrand/social-previews';
+import { linkedInPreview } from '@gobrand/social-previews/linkedin';
+
+mountPreview(document.querySelector('#preview')!, linkedInPreview, post, {
+  size: 'lg',
+  theme: 'light',
+});
+```
+
+Call `mountPreview` again with a changed post to update the preview in place.
 
 ## Server rendering
 
 ```ts
 import { shadowHtml } from '@gobrand/social-previews';
-import { linkedInPreview } from '@gobrand/social-previews/linkedin';
+import { threadsPreview } from '@gobrand/social-previews/threads';
 
-const html = shadowHtml(linkedInPreview, post, { size: 'lg', theme: 'light' });
+const html = shadowHtml(threadsPreview, post, { size: 'sm', theme: 'dark' });
 ```
 
-The result is a `<div>` with a declarative shadow root and the network's stylesheet inside, ready to put in any HTML response. It needs no JavaScript in the browser. To update it later, call `mountPreview` on that `<div>`: it reuses the shadow root.
+The result is a `<div>` holding a declarative shadow root with the network's stylesheet inside. It renders without JavaScript in Chrome, Edge, Safari and Firefox. To update it later in the browser, call `mountPreview` on that `<div>`: it reuses the shadow root.
 
-## Every network at once
+## Any network on one page
 
-A page where the network can change, such as a post editor, can import all 13 under one entry. It weighs 26 KB gzipped, less than the 30 KB of importing all 13 separately, because the networks share one stylesheet:
+A post editor that switches networks can take all 13 under one import. It weighs 26.3 KB gzipped, less than importing all 13 separately (30 KB), because the networks share one stylesheet. The post then carries a `platform`:
 
 ```tsx
-import { postPreview } from '@gobrand/social-previews';
 import { PostPreview } from '@gobrand/social-previews/react';
-import { definePostPreviewElement } from '@gobrand/social-previews/element';
 
-<PostPreview post={{ platform: 'threads', ...post }} size="sm" theme="light" />;
+<PostPreview post={{ platform: 'bluesky', ...post }} size="lg" theme="light" />;
 ```
 
-`postPreview` takes a `platform` on the post and works with `mountPreview`, `shadowHtml`, `NetworkPreview` and `definePreviewElement`. `definePostPreviewElement()` registers `<post-preview>`.
+Without React: `postPreview` from `@gobrand/social-previews` works with `mountPreview` and `shadowHtml`, and `definePostPreviewElement()` from `@gobrand/social-previews/element` registers `<post-preview>`.
 
-## API
+## The post
 
-| Function                                     | Returns                                                   |
-| -------------------------------------------- | --------------------------------------------------------- |
-| `network.render(post, options)`              | The preview's HTML as a string, without its stylesheet.   |
-| `shadowHtml(network, post, options)`         | HTML with a declarative shadow root and the stylesheet.   |
-| `mountPreview(host, network, post, options)` | Renders into `host`'s shadow root, creating it if needed. |
-| `definePreviewElement(tagName, network)`     | Registers a custom element for one network.               |
-| `previewSurface({ post, size, theme })`      | The colour each network shows behind a post.              |
+```ts
+interface NetworkPost {
+  format: 'post' | 'reel' | 'story' | 'short' | 'article';
+  author: {
+    name?: string;
+    handle?: string;
+    avatarUrl?: string;
+    verified?: boolean;
+  };
+  text: string;
+  media: {
+    id: string;
+    kind: 'image' | 'video';
+    url?: string;
+    alt?: string;
+    width?: number;
+    height?: number;
+  }[];
+  replies?: { id: string; text: string; media: NetworkPost['media'] }[];
+  options?: {
+    firstComment?: string;
+    youtube?: {
+      title?: string;
+      thumbnail?: NetworkPost['media'][number];
+      privacy?: 'public' | 'unlisted' | 'private';
+    };
+    pinterest?: { title?: string; link?: string; board?: string };
+    googleBusiness?: { callToAction?: string };
+  };
+}
+```
 
-`options` is `{ size: 'sm' | 'lg', theme: 'light' | 'dark', framed?: boolean }`. `framed` defaults to `true`.
-
-### The post
-
-- `format`: `post`, `reel`, `story`, `short` or `article`.
-- `author`: `name`, `handle`, `avatarUrl`, `verified`. A missing or broken avatar falls back to a neutral placeholder.
-- `text`: the caption or post body. Hashtags, mentions and links are highlighted the way each network does it.
-- `media`: `{ id, kind: 'image' | 'video', url, alt, width, height }[]`.
-- `replies`: more entries for a thread, each `{ id, text, media }`.
-- `options`: `firstComment`, `youtube` (`title`, `thumbnail`, `privacy`), `pinterest` (`title`, `link`, `board`), `googleBusiness` (`callToAction`).
+`replies` render as a thread where the network has threads. A missing or broken `avatarUrl` falls back to a neutral placeholder. `previewSurface({ post, size, theme })` returns the background colour each network shows around a post.
 
 ## Fonts
 
 Previews use each network's own font stack and fall back to the system font. No font files are downloaded. Where a network's font is proprietary (X's Chirp, for example), the preview uses it only if it is already installed.
 
+## For coding agents
+
+Install the Agent Skill with `npx skills add go-brand/social-previews`. It teaches agents which import to use for each framework, the post shape, and the rules that keep bundles small.
+
 ## FAQ
 
 **How do I preview a tweet or an Instagram post before publishing it?**
-Render the draft with that network's preview, for example `mountPreview(element, xPreview, post, { size: 'lg', theme: 'light' })`. It updates as the user types.
+Render the draft with that network's component, for example `<XPreview post={draft} size="lg" theme="light" />` in React, or `<x-preview>` anywhere else. It updates as the user types.
 
 **Does it work without React?**
-Yes. The core is plain TypeScript that returns HTML strings, and `definePreviewElement` gives you a web component for any framework. React is an optional peer dependency used only by `@gobrand/social-previews/react`.
+Yes. The core is plain TypeScript that returns HTML strings. The `/element/<network>` entries give you a web component for Vue, Svelte, Angular or plain HTML, and React is an optional peer dependency.
 
 **Will my site's CSS break the previews?**
 No. Each preview lives in a shadow root, which page styles can't reach, and the preview's styles can't leak out.
 
-**Can I render previews on the server or in an email-like static page?**
-On the server, yes: `shadowHtml` returns complete HTML with declarative shadow DOM, which Chrome, Edge, Safari and Firefox render without JavaScript. Email clients don't support shadow DOM.
+**Can I render previews on the server?**
+Yes. `shadowHtml` returns complete HTML with declarative shadow DOM, which current browsers render without JavaScript.
 
 **How big is it?**
-Minified and gzipped, including the stylesheet and the mounting code: Google Business Profile 7.4 KB, Discord 7.7 KB, Telegram 8.3 KB, Bluesky 8.9 KB, Threads and Mastodon 9.2 KB, LinkedIn 9.7 KB, Pinterest 10.1 KB, TikTok 11.5 KB, X 11.6 KB, Instagram 12.4 KB, Facebook 12.8 KB, YouTube 14.1 KB. All 13 together: 26.3 KB.
+Minified and gzipped, with its stylesheet and the code that mounts it, as a React component: Google Business Profile 7.6 KB, Discord 7.9 KB, Telegram 8.5 KB, Bluesky 9.0 KB, Threads and Mastodon 9.4 KB, LinkedIn 9.9 KB, Pinterest 10.3 KB, TikTok and X 11.8 KB, Instagram 12.6 KB, Facebook 13.1 KB, YouTube 14.3 KB. All 13 together: 26.3 KB.
 
-**Can I make social media mockups as images?**
+**Can I export a mockup as an image?**
 Postfast's free [post mockup maker](https://post.fast/tools/post-mockup) uses this package to export a preview as a PNG.
 
 ## Contributing
 
-The package is developed inside Postfast's codebase and its source is mirrored to [go-brand/social-previews](https://github.com/go-brand/social-previews) with each release. Issues and pull requests are welcome there.
+The package is developed inside Postfast's codebase, and its source is mirrored to [go-brand/social-previews](https://github.com/go-brand/social-previews) with each release. Issues and pull requests are welcome there.
 
 ## License
 

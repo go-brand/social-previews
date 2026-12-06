@@ -7,14 +7,13 @@ import {
   type CSSProperties,
 } from 'react';
 
-import { mountMarkup } from './mount';
-import { postPreview } from './post-preview';
+import { mountMarkup } from '../mount';
 import type {
-  PreviewPost,
+  NetworkPost,
   PreviewNetwork,
   PreviewSize,
   PreviewTheme,
-} from './preview-types';
+} from '../preview-types';
 
 const useMountEffect =
   typeof window === 'undefined' ? useEffect : useLayoutEffect;
@@ -27,8 +26,8 @@ export interface PreviewHostProps {
   style?: CSSProperties;
 }
 
-export interface PostPreviewProps extends PreviewHostProps {
-  post: PreviewPost;
+export interface NetworkPostPreviewProps extends PreviewHostProps {
+  post: NetworkPost;
 }
 
 export interface NetworkPreviewProps<P> extends PreviewHostProps {
@@ -59,12 +58,5 @@ export function NetworkPreview<P>({
     className,
     style,
     'data-social-preview': '',
-  });
-}
-
-export function PostPreview(props: PostPreviewProps) {
-  return createElement(NetworkPreview<PreviewPost>, {
-    ...props,
-    network: postPreview,
   });
 }
